@@ -23,7 +23,7 @@ spark = (
     .config("spark.hadoop.fs.s3a.path.style.access", "true")
     .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
     # Iceberg
-    .config("spark.jars.packages", ICEBERG_PACKAGE)
+    .config("spark.jars.packages", f"{ICEBERG_PACKAGE},org.apache.hadoop:hadoop-aws:3.4.2")
     .config(
         "spark.sql.extensions",
         "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions",
